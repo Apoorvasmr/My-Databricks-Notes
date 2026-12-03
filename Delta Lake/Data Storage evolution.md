@@ -44,16 +44,12 @@ When data is saved in Delta format, two core components are created inside the D
 - **Delta Log (`_delta_log`):** A transaction log folder created alongside the Parquet files. It is the backbone of Delta Lake—recording every single transaction (inserts, updates, and deletes), which enables **ACID properties**, **data versioning**, and **time travel** on top of plain Parquet files.
 - **Delta Table:** A table registered on top of underlying data stored in Delta format.
 
-### Architecture Comparison
-
-| Feature | Data Warehouse | Data Lake | Data Lakehouse (Delta Lake) |
-| :--- | :--- | :--- | :--- |
-| **Era** | 1980s | 1990s – Early 2000s | Post-2015 |
-| **Data Types** | Structured only | Structured, semi-structured, unstructured | Structured, semi-structured, unstructured |
-| **Storage Layer** | Traditional SQL databases | Cloud object storage (files) | Cloud object storage + Delta Log |
-| **Storage Cost** | High (expensive to scale) | Low (cheap file-based storage) | Low (cheap file-based storage) |
-| **ACID Transactions** | Yes | No | Yes |
-| **Schema Management** | Strict (Schema-on-Write) | Flexible (Schema-on-Read) | Schema Enforcement & Evolution |
-| **BI & Reporting** | Fast and reliable | Slow; hard to build relationships | Fast and reliable |
-| **Primary Users** | Data Analysts | Data Scientists | Both Data Analysts & Data Scientists |
-| **Key Limitation** | Struggles with the 3 Vs & scaling | No ACID; causes Double ETL | — (Unifies both approaches) |
+```mermaid
+flowchart TD
+    A["Cloud Data Lake<br/>(ADLS Gen 2 / AWS S3 / GCS)"] --> B["Delta Format (Logical Layer)"]
+    B --> C["Parquet Files (.parquet)<br/>Stores actual underlying data"]
+    B --> D["Delta Log (_delta_log)<br/>Tracks every insert, update & delete"]
+    D --> E["Enables ACID Transactions,<br/>Schema Enforcement & Time Travel"]
+    C --> F["Delta Table<br/>(Ready for BI & ML Queries)"]
+    E --> F
+```
